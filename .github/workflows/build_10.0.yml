@@ -7,7 +7,7 @@ on:
     branches: [ "master" ]
 env:
   DLL_ID: ${{secrets.DLL_ID}}
-  UPLOAD_MODURE: "Y"
+  UPLOAD_MODULE: "Y"
   PASSWORD: ${{secrets.PASSWORD}}
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
       METAFRM_UPLOADMODULE_FILE: "temp/MetaFrmManagementUploader.dll"
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
@@ -97,7 +97,7 @@ jobs:
 
     - name: Upload Module
       id: ST6
-      if: env.UPLOAD_MODURE == 'Y'
+      if: env.UPLOAD_MODULE == 'Y'
       run: dotnet "${{env.METAFRM_UPLOADMODULE_FILE}}" "${{secrets.METAFRM_UPLOADER_KEY}}" "${{github.event.pusher.email}}^${{env.PASSWORD}}" "upload" ${{env.DLL_ID}} "${{env.DLL_PATH}}" "${{vars.NAMESPACE}}"
     - name: if failure
       if: ${{ failure() && steps.ST1.outcome != 'failure' && steps.ST2.outcome != 'failure' && steps.ST3.outcome != 'failure' && steps.ST4.outcome != 'failure' && steps.ST5.outcome != 'failure' }}
