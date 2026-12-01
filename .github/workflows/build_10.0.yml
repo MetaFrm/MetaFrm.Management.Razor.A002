@@ -48,6 +48,7 @@ jobs:
 
         
     - name: Change METAFRM_UPLOADMODULE
+      shell: pwsh
       if: ${{ env.DLL_ID != '' }}
       run: |
         "METAFRM_UPLOADMODULE=${{vars.DEPLOY_ZIP}}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
